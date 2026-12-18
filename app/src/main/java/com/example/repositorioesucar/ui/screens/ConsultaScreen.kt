@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.repositorioesucar.model.AsignaturaMock
 import com.example.repositorioesucar.ui.components.NotificationHelper
 import com.example.repositorioesucar.viewmodel.ConsultaViewModel
 
@@ -124,8 +125,8 @@ fun ConsultaContent(
                     )
                     Toast.makeText(
                         context,
-                        "Mensaje enviado. Funcionalidad completa disponible para una futura actualización",
-                        Toast.LENGTH_LONG
+                        "Consulta enviada correctamente al docente.",
+                        Toast.LENGTH_SHORT
                     ).show()
                 }
             },
@@ -162,6 +163,8 @@ fun ConsultaContent(
                 modifier = Modifier.fillMaxWidth().weight(1f)
             ) {
                 items(misConsultas) { consulta ->
+                    val respuestaDocente = AsignaturaMock.respuestasConsultas[consulta.id]
+
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
@@ -188,10 +191,26 @@ fun ConsultaContent(
                                 text = consulta.mensaje,
                                 style = MaterialTheme.typography.bodySmall
                             )
+
+                            if (respuestaDocente != null) {
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Card(
+                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = "Respuesta Docente: $respuestaDocente",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(8.dp)
+                                    )
+                                }
+                            }
+
                             Spacer(modifier = Modifier.height(6.dp))
                             SuggestionChip(
                                 onClick = { },
-                                label = { Text("Recibido por Docente") }
+                                label = { Text(if (respuestaDocente != null) "Respondida ✓" else "Pendiente de respuesta") }
                             )
                         }
                     }

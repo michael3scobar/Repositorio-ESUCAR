@@ -4,26 +4,41 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.repositorioesucar.model.AsignaturaMock
 import com.example.repositorioesucar.ui.components.ProgressBarEstudio
 
 @Composable
 fun ProgresoContent(modifier: Modifier = Modifier) {
+    val total = AsignaturaMock.totalMateriales()
+    val completados = AsignaturaMock.materialesEstudiados.size
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        ProgressBarEstudio(completados = 14, total = 48)
+        ProgressBarEstudio(completados = completados, total = total)
         Spacer(modifier = Modifier.height(24.dp))
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Resumen de Cumplimiento Académico", style = MaterialTheme.typography.titleMedium)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("• Semestre 1: 100% completado (6 de 6)")
-                Text("• Semestre 2: 45% completado (3 de 6)")
-                Text("• Semestre 3: Pendiente")
-                Text("• Semestre 4: Pendiente")
+                Text(
+                    text = "Resumen de Cumplimiento Académico",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+
+                (1..4).forEach { sem ->
+                    val (compSem, totSem) = AsignaturaMock.resumenSemestre(sem)
+                    val pct = if (totSem > 0) (compSem * 100) / totSem else 0
+                    Text(
+                        text = "• Semestre $sem: $pct% completado ($compSem de $totSem recursos)",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(vertical = 2.dp)
+                    )
+                }
             }
         }
     }
